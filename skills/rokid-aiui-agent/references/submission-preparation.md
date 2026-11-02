@@ -22,6 +22,8 @@ These are documented requirements, not an observation of an authenticated Studio
 4. Reconcile three separate permission concerns: application declarations, device authorization, and Studio review selections. Map each actual API/data use to its manifest requirement and truthful purpose. Studio's network/speaker labels do not establish manifest constants named `NETWORK` or `SPEAKER`; consult the API source. Describe third-party endpoints, transmitted data, retention/deletion behavior, and account access only where code or owner evidence supports them. Unverified backend practices stay `UNKNOWN`; an offline Page does not prove the entire host collects no data.
 5. Prepare actual listing copy and review instructions now. For unavailable media, produce a shot list and capture steps, not a fake screenshot or fabricated recording. An illustration may explain the flow but cannot prove shipped behavior. Bind every genuine capture to runtime, surface, source revision, timestamp, and evidence layer; record redactions and edits. Preserve original captures where audit evidence requires them.
 
+For requested screenshots, recordings or an edited demonstration, follow the [submission media and HyperFrames workflow](submission-media.md): capture real behavior, preserve originals, author and render the video with the external HyperFrames Skill, inspect selected exports with `scripts/check_submission_media.py`, then fill the media register below. HyperFrames is optional production tooling, not an AIUI dependency or a platform submission client. Its rendered frames are not new application captures. A technical media pass does not satisfy the UX/capability audit or establish platform acceptance.
+
 Use this handoff layout, adapting names to the project:
 
 ```text
@@ -31,6 +33,9 @@ delivery/
   submission.md           # filled preparation report
   verification/           # logs, inventory, audit, capture manifests
   media/                  # actual captures or a clearly named capture-plan.md
+    originals/            # untouched captures; provenance.json lives beside this folder
+    video-source/         # optional editable HyperFrames project, outside source/
+    exports/              # only the 3-5 selected JPG/PNG/MP4 preview files
 ```
 
 Keeping delivery material outside `source/` avoids changing the verified import fingerprint merely by writing reports. Do not place credentials, private signing keys, or access tokens in the handoff.
@@ -83,6 +88,9 @@ and a return/reopen flow. State whether a fresh Page invocation is required.
 
 List core-state images and a complete interaction recording. Mark missing
 captures BLOCKED; give capture steps, owner, and required environment.
+For an edited screenshot walkthrough, identify it explicitly instead of calling
+it a continuous recording. Link originals, provenance.json, editable video source,
+technical media report and visual review. Preserve each capture's evidence layer.
 
 ## Verification and review notes
 - Exact functional/UX and per-capability audit path / validator exit:

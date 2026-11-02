@@ -240,6 +240,32 @@ Directory: skills/rokid-aiui-agent/assets/focus-timer-agent
 
 アカウントでログインした AIUI Studio へのインポートは独立した検証作業です。厳格なソース検証、AIX preview、pack がすべて成功していても、実際にインポートしていない場合は Studio の検証ゲートを `BLOCKED` とし、「AIUI Studio にインポートできるようソースを準備済み」とだけ報告してください。「Studio で検証済み」とは報告しないでください。
 
+### 任意：HyperFrames で審査用メディアを準備する
+
+[審査用メディアのガイド](../skills/rokid-aiui-agent/references/submission-media.md)に従い、まず対象プロジェクトを実際に操作して画像・録画を取得し、外部 HyperFrames Skill / CLI で動画を構成・チェック・レンダリングします。HyperFrames は単独で AIUI を操作・録画しません。任意の制作ツールであり、AIUI App の依存関係には追加しません。必要な取得環境が利用できない場合は `capture-plan.md` を納品し、未実施の作業は `BLOCKED` のままにします。利用可能なブラウザー素材は、実際のエビデンスレイヤーを明示して準備できます。
+
+取得した原本、編集可能な動画プロジェクト、出典記録、最終書き出しは Studio インポートルートの外に保存します。ソース revision／フィンガープリント、runtime、表示対象、取得時刻、原本と編集結果の関係を記録し、スクリーンショットの編集動画、diagnostic プレビュー、Sample を明示します。固定した公式要件では、選定した **3–5 個のプレビュー**に JPG/PNG 画像と MP4 動画をそれぞれ1つ以上含め、動画は **60秒以内**とします。正方形、15–45秒の動画、1ファイル50 MB以下は推奨です。最終的な寸法やフォームの選択肢は実際の公開画面で確認してください。
+
+```text
+$rokid-aiui-agent で現在のプロジェクトの審査用画像と動画を準備してください。最初に references/submission-media.md を読んでください。
+最終ソースと取得環境を確認し、実際の画像・録画の原本、時刻、runtime、表示対象、ソースの識別情報を保存してください。
+取得できない場合は capture-plan.md を納品して BLOCKED とし、UI や Live の結果を捏造しないでください。
+利用可能な外部 HyperFrames Skill/CLI で構成・チェック・レンダリングし、編集可能なプロジェクトを残して、編集・diagnostic・Sample を明示してください。
+別の exports/ に選定済みプレビューだけを置き、scripts/check_submission_media.py を実行して画面を目視確認してください。
+素材一覧、出典記録、技術検査結果、更新した submission.md を納品してください。技術 PASS は Studio・実機・Live・プラットフォームの承認ではありません。
+資料の準備だけを行い、プラットフォームへのアップロードや審査申請は行わないでください。
+```
+
+任意のファイル検査には **Python 3 と `ffprobe`** が必要です。`SKILL_DIR` を今回実際に読み込んだ `SKILL.md` と `scripts/` のあるディレクトリに、もう1つのパスを選定済みファイルのディレクトリに置き換えます。`exports/` の直下には3–5個のプレビューだけを置き、サブディレクトリ、原本、動画プロジェクト、素材一覧は入れません。出典記録はその隣に保存します。
+
+```bash
+SKILL_DIR="/absolute/path/to/installed/rokid-aiui-agent"
+AIUI_PREVIEW_EXPORTS="/absolute/path/to/agent-media/exports"
+python3 "$SKILL_DIR/scripts/check_submission_media.py" "$AIUI_PREVIEW_EXPORTS" --json
+```
+
+検査器はファイルとメディアのメタデータを読み取るだけで、素材一覧を要求せず、完全なデコードや取得の真正性の検証も行いません。出典記録は制作記録であり、署名付き Studio／実機監査のエビデンスではありません。終了コード `0` は技術 `PASS`（推奨事項の警告は許容）、`1` はファイルまたは入力が無効、`2` は `ffprobe` など検査の依存ツールが利用できない状態を表し、`BLOCKED` と記録します。映像と出典を確認してから、選定ファイル、技術レポート、未完了の作業を `submission.md` に記載します。技術検査の合格は Studio・実機・Live の証拠やプラットフォームの承認を代替せず、アップロードも行いません。
+
 <!-- usage:completion -->
 ## 8. 完了と判断できる条件
 

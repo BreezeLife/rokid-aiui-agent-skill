@@ -22,6 +22,7 @@ REFERENCE_PATHS = (
     "references/aix-workflow.md",
     "references/debugging-and-release.md",
     "references/submission-preparation.md",
+    "references/submission-media.md",
 )
 
 

@@ -14,9 +14,9 @@ A source project is always required. Deliver a complete AIUI project directory f
 
 For creation/implementation, if help advertises pack and list (`ls`) and both succeed, add a verified additional `.aix` deliverable outside the Studio import root. Unavailable tooling: AIX deliverable is `BLOCKED`; executed pack/list/fingerprint failure: AIX deliverable is `FAIL`.
 
-Also deliver `submission.md` outside the import root: source-bound copy, permissions, media plan, evidence, and unresolved owner inputs. Preparation is not submission.
+Deliver `submission.md` outside the import root: source-bound copy, permissions, media, evidence, and owner inputs. Preparation is not submission.
 
-Bundle only the Focus Timer at `assets/focus-timer-agent/`; keep other application Agents in separate repositories.
+Bundle only Focus Timer at `assets/focus-timer-agent/`; keep other application Agents in separate repositories.
 
 ## Load only relevant guidance
 
@@ -31,6 +31,7 @@ Bundle only the Focus Timer at `assets/focus-timer-agent/`; keep other applicati
 - AIX: `references/aix-workflow.md`.
 - Debugging/release: `references/debugging-and-release.md`.
 - Submission materials: `references/submission-preparation.md`.
+- HyperFrames: `references/submission-media.md`.
 
 Use version-matched official sources. Disclose conflicts/`UNKNOWN`; never invent APIs/commands.
 

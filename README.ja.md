@@ -45,6 +45,7 @@
 | 下記の `npx skills` コマンドでインストールする | **Node.js ≥22.20.0** と npm / npx。[Skills CLI の要件](https://github.com/vercel-labs/skills#install-a-skill)を参照 |
 | 同梱のプロジェクト検証を実行する | このリポジトリの CI と同じ **Python 3.12** を推奨。基本構造、フィンガープリント、機能一覧のスクリプトは標準ライブラリを使用 |
 | ローカルでプレビューやパッケージ作成を行う | 任意で **AIX CLI**。このリポジトリでは `0.8.2` に固定しており、Node.js ≥20 が必要。まず `aix --help` で実際に対応しているコマンドを確認 |
+| 審査用メディアを制作・検査する | 動画制作には任意の外部 **HyperFrames Skill / CLI**、ファイル技術検査には **Python 3 + ffprobe** を使用。AIUI App の依存関係には追加しない |
 | Studio・実機で受け入れ確認を行う | 利用権限のある **AIUI Studio** アカウント。デバイスの動作確認には対象の **Rokid Glasses** が必要 |
 
 Web とデスクトップ App へのインストールは、[専用ガイド（中国語）](docs/web-and-desktop.zh-CN.md)の該当手順に従ってください。ツール、アカウント、デバイスなどの条件がそろわない検証は、`BLOCKED` と記録します。
@@ -212,6 +213,32 @@ Skill はプロジェクトに実装された機能に合わせて検証を組�
 プレビュー HTML を生成できても、画面が正常に動作したとは限りません。ローカルで操作が成功しても、実機での合格を意味しません。実行条件がそろわない検証は `BLOCKED` と記録します。資料の準備が完了しても、アップロード済み、または審査に合格したことにはなりません。
 
 詳しい検証方法は、[UX・機能テスト](skills/rokid-aiui-agent/references/ux-and-capability-testing.md)と[提出準備ガイド](skills/rokid-aiui-agent/references/submission-preparation.md)を参照してください。[直近の独立した生成検証](tests/evaluations/forward/08-fresh-agent-submission.md)には、0.19 Agent で実際に合格した項目、プレビューの障害、未完了の項目を記録しています。
+
+## 任意：審査用の画像と動画を準備する
+
+[審査用メディアの手順](skills/rokid-aiui-agent/references/submission-media.md)に沿って、**実際に取得 → HyperFrames で構成・チェック・レンダリング → 選んだ書き出しファイルの技術検査 → `submission.md` を更新**の順に進めます。HyperFrames は動画制作時だけ使う外部 Skill / CLI です。単独で AIUI を操作・録画するものではなく、App の実行依存関係にも追加しません。必要な取得環境が利用できない場合は撮影計画を納品し、未実施の作業を `BLOCKED` と記録します。
+
+固定した公式公開要件では、**3–5 個のプレビューファイル**に JPG/PNG 画像と MP4 動画をそれぞれ1つ以上含め、動画は **60秒以内**にします。正方形、15–45秒の動画、1ファイル50 MB以下は推奨事項です。原本、HyperFrames プロジェクト、出典記録は Studio インポートルートの外に保存し、検査する `exports/` には選んだプレビューだけを置きます。
+
+コーディング用チャットにコピーしてください。
+
+```text
+$rokid-aiui-agent を使い、このプロジェクトの審査用画像と動画を準備してください。最初に references/submission-media.md を読んでください。
+実際のスクリーンショット・録画の原本と出典を保存し、取得できない場合は capture-plan.md を納品して BLOCKED としてください。
+利用可能な外部 HyperFrames Skill/CLI で構成・チェック・レンダリングし、スクリーンショットの編集動画、diagnostic、Sample を明示してください。
+要件に合うプレビューを選び、check_submission_media.py を実行して、素材一覧と更新した submission.md を納品してください。
+操作・実機・Live の結果を捏造しないでください。技術検査はプラットフォームの承認ではありません。アップロード・審査申請は行わないでください。
+```
+
+任意の技術検査には **Python 3 + `ffprobe`** が必要です。次の2つの例示パスを、読み込んだ Skill の実際のディレクトリ（`SKILL.md` と `scripts/` を含む）と選定済みファイルのディレクトリに置き換えてください。
+
+```bash
+SKILL_DIR="/absolute/path/to/installed/rokid-aiui-agent"
+AIUI_PREVIEW_EXPORTS="/absolute/path/to/agent-media/exports"
+python3 "$SKILL_DIR/scripts/check_submission_media.py" "$AIUI_PREVIEW_EXPORTS" --json
+```
+
+技術検査の `PASS` が示すのはファイル検査の合格だけです。Studio・実機・Live の動作やプラットフォームの承認は証明しません。最終映像と出典は別途確認してください。詳細は[メディアの手順](skills/rokid-aiui-agent/references/submission-media.md)を参照してください。
 
 ## 対象バージョン
 

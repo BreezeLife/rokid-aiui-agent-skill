@@ -266,6 +266,32 @@ Directory: skills/rokid-aiui-agent/assets/focus-timer-agent
 
 Importing through an authenticated AIUI Studio account is a separate execution step. Even if strict source validation, AIX preview, and pack all succeed, an unexecuted Studio import remains `BLOCKED` and may be described only as “source prepared for AIUI Studio import,” not “verified in Studio.”
 
+### Optional: prepare submission media with HyperFrames
+
+Follow the [submission-media guide](../skills/rokid-aiui-agent/references/submission-media.md): operate the target project and capture real screenshots or recordings first, then use an external HyperFrames Skill / CLI to author, check and render video. HyperFrames does not operate or record AIUI by itself. It is optional production tooling, not an AIUI App dependency. If the requested capture environment is unavailable, deliver `capture-plan.md` and keep missing work `BLOCKED`; available browser media can still be prepared with its actual evidence layer stated.
+
+Keep original captures, the editable video project, provenance and final exports outside the Studio import root. Record source revision/fingerprint, runtime, surface, capture time and the relation between originals and edits; label screenshot montages, diagnostic previews and Sample content. The pinned official requirements call for **3–5 selected previews**, including at least one JPG/PNG image and one MP4, with video at most **60 seconds**. Square media, 15–45-second videos and at most 50 MB per file are recommendations. Check the actual publishing portal for final dimensions and form choices.
+
+```text
+Use $rokid-aiui-agent to prepare submission screenshots and video for this project; read references/submission-media.md first.
+Check the final source and capture environment. Preserve real screenshot/recording originals, timestamps, runtime, surface and source identity.
+If capture is unavailable, deliver capture-plan.md and mark it BLOCKED; do not fabricate UI or Live results.
+Use an available external HyperFrames Skill/CLI to author, check and render. Preserve the editable project and label edits, diagnostic and Sample content.
+Put only selected previews in a separate exports/ directory, run scripts/check_submission_media.py, and inspect the visuals.
+Deliver a media manifest, provenance, technical results and updated submission.md. Technical PASS is not Studio, device, Live or platform approval.
+Prepare materials only; do not upload or submit to the platform.
+```
+
+Optional file inspection needs **Python 3 and `ffprobe`**. Replace `SKILL_DIR` with the directory actually loaded for this task, containing `SKILL.md` and `scripts/`, and replace the other path with your selected-export directory. Keep only 3–5 preview files directly in `exports/`: no subdirectories, original captures, video project or manifest. Store provenance beside it.
+
+```bash
+SKILL_DIR="/absolute/path/to/installed/rokid-aiui-agent"
+AIUI_PREVIEW_EXPORTS="/absolute/path/to/agent-media/exports"
+python3 "$SKILL_DIR/scripts/check_submission_media.py" "$AIUI_PREVIEW_EXPORTS" --json
+```
+
+The read-only checker inspects files and media metadata; it requires no manifest and does not fully decode media or establish capture authenticity. Provenance is a production record, not signed Studio/device audit evidence. Exit `0` means technical `PASS` (recommendation warnings are allowed), `1` means invalid files or input, and `2` means an inspection dependency is unavailable, such as missing `ffprobe`; record that as `BLOCKED`. After visually reviewing the files and provenance, add the selected files, technical report and missing work to `submission.md`. Technical success does not replace Studio, device or Live evidence, grant platform approval, or upload anything.
+
 <!-- usage:completion -->
 ## 8. What counts as complete
 

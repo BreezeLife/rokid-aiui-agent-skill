@@ -45,6 +45,7 @@
 | 通过下方 `npx skills` 命令安装 | **Node.js ≥22.20.0**，以及 npm / npx，见 [Skills CLI 要求](https://github.com/vercel-labs/skills#install-a-skill) |
 | 执行内置工程检查 | 推荐 **Python 3.12**，与本仓库 CI 一致；核心结构、指纹和能力清单脚本使用标准库 |
 | 本地预览和打包 | 可选 **AIX CLI**；本仓库锁定 `0.8.2`，要求 Node.js ≥20。先运行 `aix --help`，按实际支持的命令操作 |
+| 制作或检查提审媒体 | 可选外部 **HyperFrames Skill / CLI** 用于视频制作；文件技术检查需要 **Python 3 + ffprobe**，均不加入 AIUI App 依赖 |
 | Studio / 真机验收 | 有权限的 **AIUI Studio** 账号；验证设备行为时需要目标 **Rokid Glasses** |
 
 网页和桌面 App 的安装方式见[专门指南](docs/web-and-desktop.zh-CN.md)，按对应方式配置即可。工具、账号或设备条件不足时，相关检查记录为 `BLOCKED`。
@@ -212,6 +213,32 @@ Skill 会按项目实际能力组织检查，并区分本地证据与 Studio、�
 生成预览 HTML 不等于界面成功运行，本地交互通过也不等于真机通过。没有执行条件的检查记录为 `BLOCKED`；材料准备完成不代表已上传或审核通过。
 
 完整检查方法见 [UX 与能力测试](skills/rokid-aiui-agent/references/ux-and-capability-testing.md)和[提交准备指南](skills/rokid-aiui-agent/references/submission-preparation.md)。[最近一次独立生成验证](tests/evaluations/forward/08-fresh-agent-submission.md)记录了 0.19 Agent 的实际通过项、预览故障和待完成项目。
+
+## 可选：准备提审截图和视频
+
+按[提审媒体流程](skills/rokid-aiui-agent/references/submission-media.md)执行：**真实采集 → HyperFrames 编排、检查和渲染 → 选定导出文件的技术检查 → 更新 `submission.md`**。HyperFrames 是制作视频时才使用的外部 Skill / CLI，不会自行操作或录制 AIUI，也不加入 App 运行依赖。所需采集环境不可用时，先交付拍摄计划并将缺项记录为 `BLOCKED`。
+
+按已固定的官方发布要求，选择 **3–5 个预览文件**，至少包含一张 JPG/PNG 和一段 MP4；视频最长 **60 秒**。正方形、15–45 秒视频、每个文件不超过 50 MB 是建议。原始素材、HyperFrames 工程和来源清单保存在 Studio 导入根之外；用于检查的 `exports/` 只放选定的预览文件。
+
+可复制到编码聊天：
+
+```text
+请使用 $rokid-aiui-agent 为当前工程准备提审截图和视频，先读取 references/submission-media.md。
+保留真实截图/录屏原件及来源记录；无采集条件时交付 capture-plan.md 并标记 BLOCKED。
+使用可用的外部 HyperFrames Skill/CLI 编排、检查和渲染视频，标明截图剪辑、diagnostic 和 Sample。
+选出符合要求的预览文件，运行 check_submission_media.py，并交付素材清单与更新后的 submission.md。
+不要伪造操作、真机或 Live 结果；技术检查不代表平台审核通过，本次不执行平台上传或提交。
+```
+
+可选技术检查需要 **Python 3 + `ffprobe`**。先把下面两个示例路径替换为已加载 Skill 的实际目录（包含 `SKILL.md` 和 `scripts/`）及选定导出目录：
+
+```bash
+SKILL_DIR="/absolute/path/to/installed/rokid-aiui-agent"
+AIUI_PREVIEW_EXPORTS="/absolute/path/to/agent-media/exports"
+python3 "$SKILL_DIR/scripts/check_submission_media.py" "$AIUI_PREVIEW_EXPORTS" --json
+```
+
+技术 `PASS` 只表示文件检查通过，不能证明 Studio、真机、Live 功能或平台批准。仍需查看最终画面并核对素材来源；完整步骤见[媒体流程](skills/rokid-aiui-agent/references/submission-media.md)。
 
 ## 版本边界
 

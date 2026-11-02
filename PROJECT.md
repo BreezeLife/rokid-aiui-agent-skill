@@ -17,6 +17,8 @@ Build an open-source, source-traceable Agent Skill that helps coding agents and 
 - `skills/rokid-aiui-agent/agents/openai.yaml`: UI-facing metadata for automatic discovery.
 - `skills/rokid-aiui-agent/references/`: focused, on-demand guidance derived from authoritative sources.
 - `skills/rokid-aiui-agent/references/aiui-0.19.md`: pinned 0.19 additions, migration boundaries, and functional/UX regression scenarios.
+- `skills/rokid-aiui-agent/references/submission-media.md`: optional real-capture, external HyperFrames production, technical export checks and source-bound media handoff.
+- `skills/rokid-aiui-agent/scripts/check_submission_media.py`: read-only selected-preview checks with ffprobe; technical pass never grants release or platform approval.
 - `skills/rokid-aiui-agent/references/submission-preparation.md`: source-bound Agent listing drafts, permission/data-use explanations, review reproduction, media requirements, and unresolved platform inputs.
 - `skills/rokid-aiui-agent/references/community-patterns.md`: attributed demo-adaptation patterns, official camera/model/speech contracts, async/input ownership, conditional Studio import diagnosis, and executable functional/UX case recipes.
 - `skills/rokid-aiui-agent/references/media-implementation-and-testing.md`: versioned multimedia start/output/cleanup contracts and actual-call verification for photos, recording, audio, video, analysis, and 0.19 WebRTC; reached from runtime and testing guidance.

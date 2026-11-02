@@ -240,6 +240,32 @@ Directory: skills/rokid-aiui-agent/assets/focus-timer-agent
 
 AIUI Studio 账号侧导入是一次独立执行。即使源码严格验证、AIX preview 和 pack 都成功，未实际导入时仍只能报告“源码已准备好供 AIUI Studio 导入”，Studio gate 保持 `BLOCKED`，不能报告“Studio 已验证”。
 
+### 可选：用 HyperFrames 准备提审媒体
+
+按[提审媒体指南](../skills/rokid-aiui-agent/references/submission-media.md)，先实际操作目标工程并采集截图或录像，再用外部 HyperFrames Skill / CLI 编排、检查和渲染视频。HyperFrames 不会自行操作或录制 AIUI；它是可选制作工具，不进入 AIUI App 依赖。所需采集环境不可用时，交付 `capture-plan.md`，将缺项保持为 `BLOCKED`；已有的浏览器素材仍可按其真实证据层准备。
+
+原始采集、可编辑视频工程、来源清单和最终导出均放在 Studio 导入根之外。记录源码 revision / 指纹、runtime、承载面、采集时间、原文件与剪辑关系；截图剪辑、diagnostic 预览和 Sample 内容都应明确标注。按已固定的官方要求，选定 **3–5 个预览文件**，至少一张 JPG/PNG 和一段 MP4，视频最长 **60 秒**；正方形、15–45 秒视频和单文件不超过 50 MB 是建议。最终尺寸和表单选项仍需核对实际发布入口。
+
+```text
+请使用 $rokid-aiui-agent 为当前工程准备提审截图和视频，先读取 references/submission-media.md。
+核对最终源码和采集环境，保留真实截图/录屏原件、时间、runtime、承载面及源码身份。
+缺少采集条件时，交付 capture-plan.md 并记录 BLOCKED，不补造界面或 Live 结果。
+使用可用的外部 HyperFrames Skill/CLI 编排、检查、渲染，保留可编辑工程，注明剪辑、diagnostic 和 Sample。
+在独立 exports/ 中只放选定预览，执行 scripts/check_submission_media.py，并人工检查画面。
+交付素材清单、来源记录、技术检查结果和更新后的 submission.md；技术 PASS 不等于 Studio、真机、Live 或平台通过。
+本次只准备材料，不上传或提交平台。
+```
+
+文件检查是可选步骤，需要 **Python 3 和 `ffprobe`**。把 `SKILL_DIR` 替换为本次实际加载、包含 `SKILL.md` 与 `scripts/` 的目录；另一个路径是选定的导出目录。`exports/` 只放 3–5 个直接位于该目录的预览文件，不放子目录、原始素材、视频工程或素材清单；来源清单保存在旁边。
+
+```bash
+SKILL_DIR="/absolute/path/to/installed/rokid-aiui-agent"
+AIUI_PREVIEW_EXPORTS="/absolute/path/to/agent-media/exports"
+python3 "$SKILL_DIR/scripts/check_submission_media.py" "$AIUI_PREVIEW_EXPORTS" --json
+```
+
+检查器只读文件与媒体元数据，不要求清单文件，也不完整解码或验证采集真实性。来源清单是制作记录，不是带签名的 Studio / 真机审计证据。退出码 `0` 表示技术 `PASS`（允许建议性警告），`1` 表示文件或输入无效，`2` 表示检查依赖不可用，例如缺少 `ffprobe`，应记录为 `BLOCKED`。人工核对画面和来源后，把选定文件、技术报告及缺项写入 `submission.md`；技术通过不替代 Studio、真机、Live 证据或平台审批，也不会执行上传。
+
 <!-- usage:completion -->
 ## 8. 什么才算完成
 

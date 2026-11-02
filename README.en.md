@@ -45,6 +45,7 @@ Ask your coding tool to use it for these tasks:
 | Install with the `npx skills` commands below | **Node.js ≥22.20.0** and npm / npx; see the [Skills CLI requirements](https://github.com/vercel-labs/skills#install-a-skill) |
 | Run the bundled project checks | **Python 3.12** is recommended to match this repository's CI; the core structure, fingerprint, and capability inventory scripts use the standard library |
 | Preview and package locally | Optional **AIX CLI**; this repository pins `0.8.2`, which requires Node.js ≥20. Run `aix --help` first and use only supported commands |
+| Produce or inspect submission media | Optional external **HyperFrames Skill / CLI** for video production; file inspection needs **Python 3 + ffprobe**. Neither becomes an AIUI App dependency |
 | Complete Studio / device acceptance | An authorized **AIUI Studio** account; target **Rokid Glasses** for device behavior checks |
 
 For web and desktop apps, follow the relevant setup in the [dedicated guide (Chinese)](docs/web-and-desktop.zh-CN.md). Record checks as `BLOCKED` when the required tool, account, or device is unavailable.
@@ -212,6 +213,32 @@ The Skill organizes checks around the project's actual capabilities and keeps lo
 Generating preview HTML does not prove that the interface ran successfully, and passing local interaction checks does not prove device behavior. Checks without the required environment remain `BLOCKED`. Prepared materials do not mean a submission was uploaded or approved.
 
 For the complete method, see [UX and capability testing](skills/rokid-aiui-agent/references/ux-and-capability-testing.md) and [submission preparation](skills/rokid-aiui-agent/references/submission-preparation.md). The [latest independent generation evaluation](tests/evaluations/forward/08-fresh-agent-submission.md) records actual passing checks, preview failures, and outstanding work for a 0.19 Agent.
+
+## Optional: prepare submission screenshots and videos
+
+Follow the [submission-media workflow](skills/rokid-aiui-agent/references/submission-media.md): **real capture → HyperFrames authoring, checks and rendering → technical checks of selected exports → update `submission.md`**. HyperFrames is an external Skill / CLI used only for video production. It does not operate or record AIUI by itself and adds no App runtime dependency. If the required capture environment is unavailable, deliver a capture plan and mark the missing work `BLOCKED`.
+
+The pinned official publishing requirements call for **3–5 preview files**, including at least one JPG/PNG image and one MP4; videos must be at most **60 seconds**. Square media, 15–45-second videos and at most 50 MB per file are recommendations. Keep originals, the HyperFrames project and provenance outside the Studio import root; put only selected preview files in the checked `exports/` directory.
+
+Copy into your coding chat:
+
+```text
+Use $rokid-aiui-agent to prepare submission screenshots and video for this project; read references/submission-media.md first.
+Preserve real screenshot/recording originals and provenance; if capture is unavailable, deliver capture-plan.md and mark it BLOCKED.
+Use an available external HyperFrames Skill/CLI to author, check and render; label screenshot montages, diagnostic captures and Sample output.
+Select compliant preview files, run check_submission_media.py, and deliver a media manifest plus updated submission.md.
+Do not fabricate interactions, device or Live results. Technical checks do not mean platform approval; do not upload or submit.
+```
+
+Optional technical inspection needs **Python 3 + `ffprobe`**. Replace both example paths below with the loaded Skill directory (containing `SKILL.md` and `scripts/`) and your selected-export directory:
+
+```bash
+SKILL_DIR="/absolute/path/to/installed/rokid-aiui-agent"
+AIUI_PREVIEW_EXPORTS="/absolute/path/to/agent-media/exports"
+python3 "$SKILL_DIR/scripts/check_submission_media.py" "$AIUI_PREVIEW_EXPORTS" --json
+```
+
+A technical `PASS` only means the file checks passed. It does not establish Studio, device or Live behavior, or platform approval. Inspect the final visuals and provenance separately; see the full [media workflow](skills/rokid-aiui-agent/references/submission-media.md).
 
 ## Version boundaries
 

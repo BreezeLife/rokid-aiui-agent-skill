@@ -2,6 +2,8 @@
 
 ## Done
 
+- [x] Integrate optional HyperFrames submission screenshots/video workflow, real-file technical checker and equivalent three-language docs; pass 337 tests, full local gates, actual rendering and independent review.
+
 - [x] Corrected the README hero to depict Rokid Glasses with display using an official product render, independently checked its frame/camera/temple details, and documented the reference and compositing boundary.
 - [x] Rebuilt the README presentation with original concept artwork, a clear introduction, complete Chinese/English/Japanese homepages, task-specific prerequisites, and getting-started navigation; preserved the two routes, actual screenshots, multimedia checks, and delivery/evidence boundaries.
 - [x] Added app.json feature/permission configuration and a routed multimedia implementation/testing reference requiring actual start calls, useful output, downstream data, completion and cleanup; preserved official wx/autoplay variants and existing device/audit evidence boundaries.
