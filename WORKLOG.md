@@ -215,3 +215,8 @@
 - Added `docs/submission-readiness.zh-CN.md` as an executable AIUI review-delivery checklist. It separates code, logic, simulator/AIX, authenticated Studio, physical glasses, and platform states; requires source revision and media provenance; and preserves `BLOCKED`/`未执行` boundaries.
 - Added `tests/test_submission_readiness_contract.py` to keep the checklist linked from all README homepages and to prevent regression of the real-capture, media-count, source-binding, and technical-PASS limitations.
 - Updated Chinese, English, and Japanese README entrypoints and recorded that this repository still has no new authenticated Studio, physical-device, or platform-submission evidence.
+
+## 2026-11-04
+
+- Performed the requested pre-documentation submission audit against the bundled Focus Timer at revision `3811cf5`. Source structure, timer states, bounds, lifecycle cleanup, touch bindings, focus bindings, nod/key paths, and error recovery are covered by code/static/automated evidence; voice routing, host return/reopen, authenticated Studio, and physical-glasses behavior remain `BLOCKED`.
+- Added `tests/evaluations/forward/12-submission-readiness-20261104.md` with a Chinese text status diagram, per-feature evidence matrix, real-media boundary, and remaining owner gates. No new screenshot/video was fabricated or uploaded.

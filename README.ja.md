@@ -216,7 +216,7 @@ Skill はプロジェクトに実装された機能に合わせて検証を組�
 
 ## 任意：審査用の画像と動画を準備する
 
-正式提出の前に、[提出準備の検査チェックリスト](docs/submission-readiness.zh-CN.md)でコード、シミュレーター/AIX、AIUI Studio、実機、プラットフォームの状態を分けて記録してください。必要な環境がない場合は `BLOCKED` のままにします。
+正式提出の前に、[提出準備の検査チェックリスト](docs/submission-readiness.zh-CN.md)でコード、シミュレーター/AIX、AIUI Studio、実機、プラットフォームの状態を分けて記録してください。必要な環境がない場合は `BLOCKED` のままにします。[2026-11-04 の検証記録](tests/evaluations/forward/12-submission-readiness-20261104.md)ではソースと自動テストを確認し、音声ホスト経路、Studio、実機、プラットフォームは未検証です。
 
 [審査用メディアの手順](skills/rokid-aiui-agent/references/submission-media.md)に沿って、**実際に取得 → HyperFrames で構成・チェック・レンダリング → 選んだ書き出しファイルの技術検査 → `submission.md` を更新**の順に進めます。HyperFrames は動画制作時だけ使う外部 Skill / CLI です。単独で AIUI を操作・録画するものではなく、App の実行依存関係にも追加しません。必要な取得環境が利用できない場合は撮影計画を納品し、未実施の作業を `BLOCKED` と記録します。
 

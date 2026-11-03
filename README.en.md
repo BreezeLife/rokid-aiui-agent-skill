@@ -216,7 +216,7 @@ For the complete method, see [UX and capability testing](skills/rokid-aiui-agent
 
 ## Optional: prepare submission screenshots and videos
 
-Before formal submission, use the [submission readiness checklist](docs/submission-readiness.zh-CN.md) to record code, simulator/AIX, AIUI Studio, device, and platform states separately. `BLOCKED` means the required environment evidence is missing.
+Before formal submission, use the [submission readiness checklist](docs/submission-readiness.zh-CN.md) to record code, simulator/AIX, AIUI Studio, device, and platform states separately. `BLOCKED` means the required environment evidence is missing. The [2026-11-04 audit record](tests/evaluations/forward/12-submission-readiness-20261104.md) confirms source and automated coverage while voice-host routing, Studio, device, and platform gates remain pending.
 
 
 Follow the [submission-media workflow](skills/rokid-aiui-agent/references/submission-media.md): **real capture → HyperFrames authoring, checks and rendering → technical checks of selected exports → update `submission.md`**. HyperFrames is an external Skill / CLI used only for video production. It does not operate or record AIUI by itself and adds no App runtime dependency. If the required capture environment is unavailable, deliver a capture plan and mark the missing work `BLOCKED`.

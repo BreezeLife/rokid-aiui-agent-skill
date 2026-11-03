@@ -218,6 +218,8 @@ Skill 会按项目实际能力组织检查，并区分本地证据与 Studio、�
 
 开始正式提审前，先按[提审交付验收清单](docs/submission-readiness.zh-CN.md)逐层记录代码、模拟器、AIUI Studio、真机和平台状态。清单中的 `BLOCKED` 表示尚未取得对应环境证据，不得改写成通过。
 
+本次核对结果见[2026-11-04 提审功能核对记录](tests/evaluations/forward/12-submission-readiness-20261104.md)：源码和自动化功能覆盖已确认，语音宿主路由、Studio、真机和平台提审仍待外部验证。
+
 按[提审媒体流程](skills/rokid-aiui-agent/references/submission-media.md)执行：**真实采集 → HyperFrames 编排、检查和渲染 → 选定导出文件的技术检查 → 更新 `submission.md`**。HyperFrames 是制作视频时才使用的外部 Skill / CLI，不会自行操作或录制 AIUI，也不加入 App 运行依赖。所需采集环境不可用时，先交付拍摄计划并将缺项记录为 `BLOCKED`。
 
 按已固定的官方发布要求，选择 **3–5 个预览文件**，至少包含一张 JPG/PNG 和一段 MP4；视频最长 **60 秒**。正方形、15–45 秒视频、每个文件不超过 50 MB 是建议。原始素材、HyperFrames 工程和来源清单保存在 Studio 导入根之外；用于检查的 `exports/` 只放选定的预览文件。
