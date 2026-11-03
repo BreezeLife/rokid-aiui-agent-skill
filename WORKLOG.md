@@ -220,3 +220,4 @@
 
 - Performed the requested pre-documentation submission audit against the bundled Focus Timer at revision `3811cf5`. Source structure, timer states, bounds, lifecycle cleanup, touch bindings, focus bindings, nod/key paths, and error recovery are covered by code/static/automated evidence; voice routing, host return/reopen, authenticated Studio, and physical-glasses behavior remain `BLOCKED`.
 - Added `tests/evaluations/forward/12-submission-readiness-20261104.md` with a Chinese text status diagram, per-feature evidence matrix, real-media boundary, and remaining owner gates. No new screenshot/video was fabricated or uploaded.
+- Added `docs/submission-capture-plan.zh-CN.md` with the exact Studio and physical-glasses capture sequence, required provenance fields, raw-media location, and technical checker command. The plan remains pending until authenticated Studio and device access exists.

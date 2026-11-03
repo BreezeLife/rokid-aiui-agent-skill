@@ -1,7 +1,7 @@
 # 提审功能核对记录
 
 日期：2026-11-04（Asia/Shanghai）  
-源码 revision：`3811cf5`  
+源码 revision：`4721ab9`
 对象：`skills/rokid-aiui-agent/assets/focus-timer-agent/`（AIUI 0.17.0）
 
 ## 状态图
@@ -33,6 +33,8 @@
 ## 提审资料
 
 本次没有可验证的新现场截图或原始操作录屏，因此不能上传或声称已准备真实演示素材。现有浏览器/AIX 截图和 HyperFrames 产物必须继续标注其证据层；它们不替代 Studio 或真机采集。正式资料仍需：真实运行截图、完整原始录屏、`provenance.json`、权限用途、复现步骤和源码 revision 绑定。
+
+具体采集动作见 [`docs/submission-capture-plan.zh-CN.md`](../../../docs/submission-capture-plan.zh-CN.md)。
 
 ## 遗留问题
 
