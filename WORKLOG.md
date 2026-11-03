@@ -200,6 +200,8 @@
 - Published the two-route README implementation to public `main` at `e99303f2815ac181dfbd7ec14f903234f67543c9`. GitHub Actions run `34498475242` passed both `Validate skill and examples` and `Package importable projects with published AIX`.
 - Public GitHub API reads confirmed both route headings, all five Vibe Coding actions, explicit `$rokid-aiui-agent` invocation, the replaceable absolute output path, Studio handoff link, and the `BLOCKED` evidence boundary. The packaged assets remain only the Focus Timer Agent and the minimal template; the public timer root contains `AGENTS.md`, `aiui-audit-claims.json`, `app.js`, `app.json`, and `pages/index/index.ink`.
 
+- Prepared the separate local sibling `../rokid-aiui-starter-kit/` at the user's request, using this DevKit baseline `d9fe8f9a82891640351cdcf5515b4c17689df95a`. Cook Along and Style Lens each have complete AIUI 0.19.0 import roots, tests, trilingual READMEs and submission preparation. The Starter Kit recorded 38/38 local tests, strict source validation and real AIX pack/list success, plus native browser startup failure and limited diagnostic observations. No Skill implementation was changed; Studio/device/live API acceptance and publication remain separate pending steps.
+
 
 ## 2026-11-02
 
@@ -207,3 +209,9 @@
 - Added a read-only Python/ffprobe checker with 14 tests covering selected-file count, image/video inclusion, true signatures/codecs, duration and dimensions, recommendation warnings, malformed media, unavailable tools and attached cover art. A technical PASS explicitly does not grant release readiness or platform approval.
 - Ran isolated baseline and forward workflow exercises plus independent documentation/code review. Fixed the reproduced M4A-cover false positive and clarified revision-export selection and failure precedence. Re-rendered the existing 30-second Cook Along HyperFrames composition in a temporary copy, inspected all captured states, decoded the full MP4 and checked real exports. Existing Starter Kit originals were untouched; misnamed JPEG-as-PNG captures were rejected and correctly named temporary exports passed.
 - Final verification passed: 337/337 unit tests; Skill/reference/Python/Bash/YAML/whitespace gates; five strict import roots; 0.19 inventory; four AIX pack/list flows; external AIX delivery; static preview export. Details are in tests/evaluations/forward/11-submission-media.md. No Studio/device/Live observation or Agent platform submission was performed.
+
+## 2026-11-03
+
+- Added `docs/submission-readiness.zh-CN.md` as an executable AIUI review-delivery checklist. It separates code, logic, simulator/AIX, authenticated Studio, physical glasses, and platform states; requires source revision and media provenance; and preserves `BLOCKED`/`未执行` boundaries.
+- Added `tests/test_submission_readiness_contract.py` to keep the checklist linked from all README homepages and to prevent regression of the real-capture, media-count, source-binding, and technical-PASS limitations.
+- Updated Chinese, English, and Japanese README entrypoints and recorded that this repository still has no new authenticated Studio, physical-device, or platform-submission evidence.

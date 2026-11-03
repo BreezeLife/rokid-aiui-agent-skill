@@ -216,6 +216,9 @@ For the complete method, see [UX and capability testing](skills/rokid-aiui-agent
 
 ## Optional: prepare submission screenshots and videos
 
+Before formal submission, use the [submission readiness checklist](docs/submission-readiness.zh-CN.md) to record code, simulator/AIX, AIUI Studio, device, and platform states separately. `BLOCKED` means the required environment evidence is missing.
+
+
 Follow the [submission-media workflow](skills/rokid-aiui-agent/references/submission-media.md): **real capture → HyperFrames authoring, checks and rendering → technical checks of selected exports → update `submission.md`**. HyperFrames is an external Skill / CLI used only for video production. It does not operate or record AIUI by itself and adds no App runtime dependency. If the required capture environment is unavailable, deliver a capture plan and mark the missing work `BLOCKED`.
 
 The pinned official publishing requirements call for **3–5 preview files**, including at least one JPG/PNG image and one MP4; videos must be at most **60 seconds**. Square media, 15–45-second videos and at most 50 MB per file are recommendations. Keep originals, the HyperFrames project and provenance outside the Studio import root; put only selected preview files in the checked `exports/` directory.

@@ -2,6 +2,8 @@
 
 ## Done
 
+- [x] 增加提审交付验收清单与回归测试：分离代码、逻辑、模拟器/AIX、AIUI Studio、真机和平台状态，锁定真实媒体、源码 revision、权限说明与 `BLOCKED` 边界，并接入中文 README。
+
 - [x] Integrate optional HyperFrames submission screenshots/video workflow, real-file technical checker and equivalent three-language docs; pass 337 tests, full local gates, actual rendering and independent review.
 
 - [x] Corrected the README hero to depict Rokid Glasses with display using an official product render, independently checked its frame/camera/temple details, and documented the reference and compositing boundary.
